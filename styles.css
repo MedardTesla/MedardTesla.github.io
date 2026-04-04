@@ -322,6 +322,7 @@ body {
 .ide-content {
     flex: 1;
     overflow-y: auto;
+    overflow-x: hidden;
     background: var(--bg-color);
     scroll-behavior: smooth;
 }
@@ -439,7 +440,7 @@ section:last-of-type {
     margin: 0 auto;
     padding: 0 2rem;
     display: grid;
-    grid-template-columns: 1fr 240px;
+    grid-template-columns: 1fr 200px;
     gap: 2rem;
     align-items: center;
 }
@@ -646,8 +647,8 @@ a {
 }
 
 .profile-image {
-    width: min(240px, 100%);
-    height: min(240px, 100%);
+    width: min(190px, 100%);
+    height: min(190px, 100%);
     max-width: 100%;
     aspect-ratio: 1;
     border-radius: 50%;
