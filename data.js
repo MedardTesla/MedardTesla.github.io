@@ -81,17 +81,17 @@ const PortfolioData = [
     ]
   }
 ];
-
+ 
 // Skills Data
 const SkillsData = [
-  { category: 'Programmation', tags: ['Python', 'Java', 'Scala', 'R', 'Bash', 'SQL', 'NoSQL', 'Spark', 'Hadoop', 'Kafka', 'Pandas', 'Numpy', 'Seaborn', 'Scikit-learn', 'Tensorflow'] },
-  { category: 'Bases de données', tags: ['MySQL', 'PostgreSQL', 'SQL Server', 'MongoDB', 'Redis', 'Oracle', 'BigQuery', 'Snowflake', 'Azure Data Lake', 'DataBricks'] },
-  { category: 'Data Visualisation', tags: ['Power BI', 'Tableau', 'Looker', 'Excel', 'Thinkcell', 'Superset', 'Streamlit', 'Dash', 'Metabase'] },
+  { category: 'Programming', tags: ['Python', 'R', 'Bash', 'SQL', 'NoSQL', 'Spark',  'AI', 'ETL/ELT' , 'OOP', 'Linux terminal'] },
+  { category: 'Data base', tags: ['MySQL', 'PostgreSQL', 'SQL Server', 'MongoDB', 'Redis',  'BigQuery', 'Snowflake', 'Azure Data Lake', 'DataBricks'] },
+  { category: 'Data Visualization', tags: ['Power BI', 'Tableau', 'Looker', 'Excel', 'Thinkcell', 'Superset', 'Streamlit', 'Dash', 'Metabase'] },
   { category: 'ETL & Orchestration', tags: ['Pentaho Data Integration', 'Talend Open Studio', 'Apache Airflow', 'dbt'] },
   { category: 'Cloud & DevOps', tags: ['Google Cloud', 'Azure', 'Docker', 'CI/CD', 'Git', 'Linux', 'Windows Server'] },
+  { category: 'Mathematics', tags: ['Statistics', 'A/B Testing', 'Linear algebra', 'Time series'] },
   { category: 'Certifications', tags: ['Applied Data Science Lab', 'Google Data Analytics Professional', 'IBM Machine Learning Professional'] },
-  { category: 'Soft Skills', tags: ['Critical Thinking', 'Problem Solving', 'Teamwork', 'Business Analysis', 'Data Strategy', 'Customer Service'] },
-  { category: 'Langues', tags: ['Français (Natif)', 'Anglais (B2)'] }
+  { category: 'Soft Skills', tags: ['Critical Thinking', 'Problem Solving', 'Teamwork', 'Business Analysis', 'Data Strategy', 'Customer Service'] }
 ];
 
 // Acknowledgements Data
