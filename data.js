@@ -4,9 +4,9 @@ const ExperiencesData = [
     organization: "TOGOCOM - AXIAN Telecom",
     role: "Business Data Analyst",
     from_date: "Avr 2024",
-    to_date: "Présent",
+    to_date: "Present",
     description:
-      `● Mise en place d'un rapport sur l'acquisition de clients, mettant en évidence une augmentation de 20% des nouvelles acquisitions\n● Analyse et suivi des taux de conversion clients de l'agence, avec une amélioration de 15% (PostgreSQL, Power BI, Python, statistiques)\n● Automatisation des rapports de disponibilité des produits sur les points de vente, optimisant la disponibilité de 25% (Excel, SQL, Pentaho)\n● Réduction du temps de traitement des rapports de 30% grâce à l'optimisation des tâches automatisées (SQL, Python)\n● Maintien d'une War Room pour la Direction Ventes et Distribution — tableaux de bord Power BI interactifs accessibles via un portail, 360° de monitoring\n● Segmentation de la force de vente, analyses adhoc, gestion des campagnes`
+      `● Designed, built, and maintained robust weekly, monthly, and ad hoc reporting models on commercial agency performance, providing detailed insights for teams and management\n● Analyzed and monitored customer conversion rates by agency, zone, and region, achieving a 15% improvement through in-depth analysis (PostgreSQL, Power BI, Python, statistics)\n● Delivered key commercial performance metrics, including revenue (ARPU, ADU), survival rate, and active subscribers (RGS 30, 90) across agencies, zones, and regions.\n● Implemented an automated reporting system for customer acquisition, highlighting a 20% increase in new acquisitions.\n● Developed, managed, and automated interactive Power BI dashboards (War Room) for Sales & Distribution leadership, enabling 360° monitoring of business activities with high data availability.\n● Automated product availability reporting across sales points, improving availability by 25% (Excel, SQL, Pentaho).\n ● Conducted sales force segmentation, ad hoc analyses, and supported commercial campaign management. \n ● Reduced reporting processing time by 30% through optimization and automation of workflows (SQL, Python).
   },
   {
     organization: "MICROSOFT",
