@@ -28,7 +28,7 @@ const ExperiencesData = [
 ];
 
 // Typing effect roles
-const TypingRoles = ['Data Analyst', 'Data Scientist', 'Microsoft Ambassador'];
+const TypingRoles = ['Data Analyst', 'Data Scientist', 'Data engineer', 'AI enthusiast', 'Problem solver'];
 
 // Link type → tooltip text (used by renderProjects and renderAppearances)
 const LINK_TOOLTIPS = {
