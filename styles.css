@@ -437,12 +437,11 @@ section:last-of-type {
 
 .hero-container {
     width: 88%;
-    max-width: 100%;
     margin: 0 auto;
     padding: 0 2rem;
-    display: flex;
-    flex-direction: row;
-    gap: 2rem;
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 2.5rem;
     align-items: center;
 }
 
@@ -629,8 +628,6 @@ a {
 }
 
 .hero-content {
-    flex: 1;
-    min-width: 0;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -642,8 +639,6 @@ a {
 
 .hero-visual {
     position: relative;
-    flex: 0 0 180px;
-    width: 180px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -652,8 +647,8 @@ a {
 }
 
 .profile-image {
-    width: 160px;
-    height: 160px;
+    width: 240px;
+    height: 240px;
     max-width: 100%;
     aspect-ratio: 1;
     border-radius: 50%;
@@ -670,7 +665,7 @@ a {
     display: block;
     border-radius: 50%;
     object-fit: cover;
-    object-position: center center;
+    object-position: center 20%;
 }
 
 /* Floating elements hidden in IDE mode */
