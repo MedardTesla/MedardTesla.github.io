@@ -1,0 +1,5 @@
+node_modules/
+react-portfolio/node_modules/
+.DS_Store
+Thumbs.db
+
