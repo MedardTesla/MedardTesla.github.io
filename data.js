@@ -49,18 +49,18 @@ const PortfolioData = [
     description: "This project demonstrates a comprehensive data warehousing and analytics solution, from building a data warehouse to generating actionable insights. Designed as a portfolio project, it highlights industry best practices in data engineering and analytics",
     image: 'assets/images/projects/data-warehouse.png',
     links: [
-      { type: 'github', url: 'https://github.com/MedardTesla/postgresql-data-warehouse-project' }
+      { type: 'github', url: 'https://github.com/MedardTesla/postgresql-data-warehouse-projet' }
     ]
   },
   {
     type: 'project',
-    title: 'Segmentation of Households into Groups',
-    description: "Identification et segmentation de ménages américains en difficulté de crédit : analyse exploratoire, clustering K-Means, réduction de dimension par ACP et visualisation interactive avec Plotly.",
-    image: 'assets/images/projects/segmentation.png',
+    title: 'Cakes scraping',
+    description: "This project demonstrates a complete data pipeline that extracts recipe data from a public website cuisine-libre.org, processes it with Apache Airflow, stores it in Azure Data Lake, transforms and migrates it with Azure Data Factory, queries it via Azure Synapse Analytics, and finally visualizes insights using Tableau. The project showcases the end-to-end capabilities of modern data engineering and analytics tools, from data ingestion to actionable insights.",
+    image: 'assets/images/projects/diagramme_cake_scraping.png',
     links: [
-      { type: 'github', url: 'https://github.com/MedardTesla' }
+      { type: 'github', url: 'https://github.com/MedardTesla/cake_scraping' }
     ]
-  },
+  }, 
   {
     type: 'project',
     title: 'Customer Churn Prediction',
