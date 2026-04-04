@@ -439,10 +439,9 @@ section:last-of-type {
     margin: 0 auto;
     padding: 0 2rem;
     display: grid;
-    grid-template-columns: 1fr minmax(0, 260px);
-    gap: 2.5rem;
+    grid-template-columns: 1fr 240px;
+    gap: 2rem;
     align-items: center;
-    overflow: hidden;
 }
 
 /* Query editor (welcome.sql-style wrapper) */
@@ -644,8 +643,6 @@ a {
     justify-content: center;
     align-items: center;
     gap: 1.25rem;
-    overflow: hidden;
-    min-width: 0;
 }
 
 .profile-image {
