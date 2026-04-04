@@ -123,7 +123,7 @@ function initializeScrollObserver() {
         setActiveSidebarItem(id);
         setActiveTab(id);
         const mobileTitle = document.querySelector('.mobile-header-title');
-        if (mobileTitle) mobileTitle.textContent = `shifra_db / ${id}.sql`;
+        if (mobileTitle) mobileTitle.textContent = `minlekib_db / ${id}.sql`;
     }
 
     content.addEventListener('scroll', updateActiveSection, { passive: true });
