@@ -321,35 +321,13 @@ function initializeResumeDownload() {
 }
 
 function downloadResumeFromGoogleDrive() {
-    const googleDriveShareUrl = 'https://docs.google.com/document/d/1KBnF9S5ot0XMx3fBoncZMl690q3BDPhMZGImKiMNIPQ/edit?usp=sharing';
-    const fileId = extractGoogleDriveFileId(googleDriveShareUrl);
-
-    if (fileId) {
-        const downloadUrl = `https://docs.google.com/document/d/${fileId}/export?format=pdf`;
-        showNotification('Preparing resume download...', 'info');
-
-        fetch(downloadUrl)
-            .then(response => {
-                if (!response.ok) throw new Error('Download failed');
-                return response.blob();
-            })
-            .then(blob => {
-                const objectUrl = URL.createObjectURL(blob);
-                const link = document.createElement('a');
-                link.href = objectUrl;
-                link.download = 'Shifra_Williams_Resume.pdf';
-                document.body.appendChild(link);
-                link.click();
-                document.body.removeChild(link);
-                URL.revokeObjectURL(objectUrl);
-                showNotification('Resume download started!', 'success');
-            })
-            .catch(() => {
-                showNotification('Error: Unable to download resume.', 'error');
-            });
-    } else {
-        showNotification('Error: Unable to process resume download.', 'error');
-    }
+    const link = document.createElement('a');
+    link.href = 'assets/CV _ Yendouboan_MINLEKIB.pdf';
+    link.download = 'CV_Yendouboan_MINLEKIB.pdf';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    showNotification('Téléchargement du CV démarré !', 'success');
 }
 
 function extractGoogleDriveFileId(url) {

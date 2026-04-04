@@ -646,8 +646,8 @@ a {
 }
 
 .profile-image {
-    width: 280px;
-    height: 280px;
+    width: min(240px, 100%);
+    height: min(240px, 100%);
     max-width: 100%;
     aspect-ratio: 1;
     border-radius: 50%;
@@ -655,6 +655,7 @@ a {
     overflow: hidden;
     position: relative;
     z-index: 2;
+    flex-shrink: 0;
 }
 
 .profile-image img {
@@ -663,7 +664,7 @@ a {
     display: block;
     border-radius: 50%;
     object-fit: cover;
-    object-position: top center;
+    object-position: center center;
 }
 
 /* Floating elements hidden in IDE mode */
@@ -1812,7 +1813,7 @@ a {
     .experience-card::before { left: 4px; }
 
     /* Profile image */
-    .profile-image { width: 160px; height: 160px; }
+    .profile-image { width: min(160px, 100%); height: min(160px, 100%); }
 
     /* Status bar — hide less critical items */
     .status-bar-right .status-item:not(:first-child) { display: none; }
