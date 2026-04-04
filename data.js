@@ -6,7 +6,7 @@ const ExperiencesData = [
     from_date: "Avr 2024",
     to_date: "Present",
     description:
-      `● Designed, built, and maintained robust weekly, monthly, and ad hoc reporting models on commercial agency performance, providing detailed insights for teams and management\n● Analyzed and monitored customer conversion rates by agency, zone, and region, achieving a 15% improvement through in-depth analysis (PostgreSQL, Power BI, Python, statistics)\n● Delivered key commercial performance metrics, including revenue (ARPU, ADU), survival rate, and active subscribers (RGS 30, 90) across agencies, zones, and regions.\n● Implemented an automated reporting system for customer acquisition, highlighting a 20% increase in new acquisitions.\n● Developed, managed, and automated interactive Power BI dashboards (War Room) for Sales & Distribution leadership, enabling 360° monitoring of business activities with high data availability.\n● Automated product availability reporting across sales points, improving availability by 25% (Excel, SQL, Pentaho).\n ● Conducted sales force segmentation, ad hoc analyses, and supported commercial campaign management. \n ● Reduced reporting processing time by 30% through optimization and automation of workflows (SQL, Python).
+      "● Designed, built, and maintained robust weekly, monthly, and ad hoc reporting models on commercial agency performance, providing detailed insights for teams and management\n● Analyzed and monitored customer conversion rates by agency, zone, and region, achieving a 15% improvement through in-depth analysis (PostgreSQL, Power BI, Python, statistics)\n● Delivered key commercial performance metrics, including revenue (ARPU, ADU), survival rate, and active subscribers (RGS 30, 90) across agencies, zones, and regions.\n● Implemented an automated reporting system for customer acquisition, highlighting a 20% increase in new acquisitions.\n● Developed, managed, and automated interactive Power BI dashboards (War Room) for Sales & Distribution leadership, enabling 360° monitoring of business activities with high data availability.\n● Automated product availability reporting across sales points, improving availability by 25% (Excel, SQL, Pentaho).\n ● Conducted sales force segmentation, ad hoc analyses, and supported commercial campaign management. \n ● Reduced reporting processing time by 30% through optimization and automation of workflows (SQL, Python)."
   },
   {
     organization: "MICROSOFT",
@@ -14,7 +14,8 @@ const ExperiencesData = [
     from_date: "Sep 2023",
     to_date: "Présent",
     description:
-      `● Aide d'autres étudiants et création de communautés technologiques fortes\n● Compétences : Microsoft Azure, Community Engagement, Leadership, Event Organizing`
+      `● help other students, create strong technological communities and acquire technical and professional skills 
+        for the future\n●   Competency: Microsoft Azure, Community Engagement - Leadership, Event Organizing.`
   },
   {
     organization: "Université de Lomé",
