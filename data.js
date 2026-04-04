@@ -46,10 +46,10 @@ const PortfolioData = [
   {
     type: 'project',
     title: 'Data Warehouse and Analytics Project',
-    description: "Conception et implémentation d'un entrepôt de données complet : extraction SQL dans SQL Server Management Studio, modélisation des données et création de tableaux de bord analytiques avec Power BI.",
+    description: "This project demonstrates a comprehensive data warehousing and analytics solution, from building a data warehouse to generating actionable insights. Designed as a portfolio project, it highlights industry best practices in data engineering and analytics",
     image: 'assets/images/projects/data-warehouse.png',
     links: [
-      { type: 'github', url: 'https://github.com/MedardTesla' }
+      { type: 'github', url: 'https://github.com/MedardTesla/postgresql-data-warehouse-project' }
     ]
   },
   {
