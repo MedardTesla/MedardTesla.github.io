@@ -23,7 +23,8 @@ const ExperiencesData = [
     from_date: "2020",
     to_date: "2024",
     description:
-      `● Cours : Algèbre linéaire et multilinéaire, Algorithmes, Programmation C & R, Probabilités, Statistiques, Mesures et intégration`
+      `● Relevant Courses : Linear and multilinear algebra, Algebra structure | Algorithms | C, R Programming | Probability, Statistics | 
+      Measurement and integration, Lp space `
   }
 ];
 
