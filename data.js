@@ -19,7 +19,7 @@ const ExperiencesData = [
   },
   {
     organization: "Université de Lomé",
-    role: "Étudiant — Licence Fondamentale Mathématiques",
+    role: "BSc Fundamental Mathematics",
     from_date: "2020",
     to_date: "2024",
     description:
@@ -63,22 +63,22 @@ const PortfolioData = [
       { type: 'github', url: 'https://github.com/MedardTesla/cake_scraping' }
     ]
   }, 
-  {
-    type: 'project',
+  { 
+    type: 'project', 
     title: 'Customer Churn Prediction',
-    description: "Prédiction du taux d'attrition clients : analyse exploratoire (EDA) pour identifier les facteurs de désabonnement, développement et entraînement d'un modèle de classification machine learning.",
+    description: "Exploratory data analysis (EDA) to identify factors influencing churn,development and training of a classification model (Logistic Regression, Random Forest, or Gradient Boosting) for churn prediction (Python, Pandas, Scikit-learn, Seaborn, Matplotlib).",
     image: 'assets/images/projects/churn.png',
     links: [
-      { type: 'github', url: 'https://github.com/MedardTesla' }
+      { type: 'github', url: 'https://github.com/MedardTesla/Customers-Churn-Prediction' }
     ]
   },
   {
     type: 'project',
-    title: 'Sales Analysis Dashboard',
-    description: "Analyse des ventes via SQL Server Management Studio pour l'extraction de données, connexion à Power BI et création d'un tableau de bord interactif de suivi des performances commerciales.",
+    title: 'Segmentation of households into groups',
+    description: "Identify U.S. households that have difficulty obtaining credit, then segment these households into groups for targeted outreach: Exploratory data analysis, use of Kmeans algorithm to segment my data into clusters segment my data into clusters, use PCA to reduce the dimension of my data and then visualize it with Plotly (Plotly, Pandas, Sklearn, Numpy) .",
     image: 'assets/images/projects/sales.png',
     links: [
-      { type: 'github', url: 'https://github.com/MedardTesla' }
+      { type: 'github', url: 'https://github.com/MedardTesla/-Segmentation-des-menages-en-groupes' }
     ]
   }
 ];
