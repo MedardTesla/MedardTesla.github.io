@@ -41,3 +41,5 @@ A separate Vite + React 19 app. Currently minimal — appears to be an alternati
 ## Deployment
 
 The main portfolio deploys as a static GitHub Pages site from the repo root. `.nojekyll` disables Jekyll processing. No build step is needed — the source files are the deployed files.
+
+**Cache busting:** GitHub Pages lets browsers cache files for 10 minutes. `index.html` loads `styles.css`, `data.js` and `script.js` with a `?v=YYYYMMDD` suffix — bump it whenever those files change, otherwise visitors can get a new `index.html` with stale CSS/JS and a broken page.
