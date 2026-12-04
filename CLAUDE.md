@@ -29,7 +29,7 @@ This is a dual-stack portfolio for Yendouboan MINLEKIB (originally forked from S
 ### Main Portfolio (`/`)
 A single-page static site built with plain HTML/CSS/JS — no bundler or framework. `script.js` renders every section from the data in `data.js`.
 
-All portfolio content (projects, experience, skills, appearances) lives in `data.js` as exported arrays. Adding or editing content means editing `data.js` only.
+All portfolio content (projects, experience, skills, appearances) lives in `data.js`. The site is bilingual (EN/FR): translatable values are `{ en, fr }` objects resolved by `tr()` in `script.js`, and static HTML text uses `data-i18n` keys from `UIStrings` in `data.js`.
 
 `script.js` handles initialization, sidebar/tab interaction, scroll-synced navigation, typing animations, keyboard shortcuts (Alt+1–9 jumps to the Nth visible tab), and mobile overlay logic.
 

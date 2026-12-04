@@ -511,6 +511,7 @@ section:last-of-type {
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.9rem;
     padding: 1.25rem 1.5rem;
+    overflow-x: auto; /* longer translations scroll instead of being clipped */
 }
 
 .sql-keyword {
@@ -1910,4 +1911,37 @@ button:focus-visible,
         transition-duration: 0.01ms !important;
     }
     .fade-in { opacity: 1; transform: none; }
+}
+
+/* =============================
+   LANGUAGE SWITCH (EN / FR)
+   ============================= */
+.lang-switch {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    padding: 0.15rem 0.45rem;
+    background: var(--bg-muted);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: border-color 0.15s ease;
+}
+
+.lang-switch:hover {
+    border-color: var(--primary-color);
+}
+
+.lang-switch [data-lang].active {
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+.lang-switch .lang-sep {
+    opacity: 0.5;
 }

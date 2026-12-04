@@ -88,7 +88,7 @@
 
     <!-- Mobile header (visible < 1024px) -->
     <header class="mobile-header">
-        <button class="mobile-hamburger" id="mobile-hamburger" aria-label="Toggle navigation" aria-controls="ide-sidebar" aria-expanded="false">
+        <button class="mobile-hamburger" id="mobile-hamburger" aria-label="Toggle navigation" data-i18n-aria="toggleNav" aria-controls="ide-sidebar" aria-expanded="false">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <line x1="3" y1="6" x2="21" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
                 <line x1="3" y1="12" x2="21" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
@@ -96,6 +96,9 @@
             </svg>
         </button>
         <span class="mobile-header-title">minlekib_db / home.sql</span>
+        <button type="button" class="lang-switch" aria-label="Passer le site en français">
+            <span data-lang="en">EN</span><span class="lang-sep">/</span><span data-lang="fr">FR</span>
+        </button>
     </header>
 
     <!-- Sidebar overlay for mobile -->
@@ -114,10 +117,13 @@
                     <path d="M3 13v4c0 1.657 4.03 3 9 3s9-1.343 9-3v-4" stroke="currentColor" stroke-width="1.5"/>
                 </svg>
                 <span class="sidebar-db-name">minlekib_db</span>
+                <button type="button" class="lang-switch" aria-label="Passer le site en français">
+                    <span data-lang="en">EN</span><span class="lang-sep">/</span><span data-lang="fr">FR</span>
+                </button>
             </div>
 
             <div class="sidebar-body">
-                <div class="sidebar-section-label">Explorer</div>
+                <div class="sidebar-section-label" data-i18n="explorer">Explorer</div>
 
                 <!-- queries folder -->
                 <div class="tree-folder">
@@ -310,7 +316,7 @@
                                     </div>
                                 </div>
                                 <div class="query-block">
-                                    <div class="query-line"><span class="query-line-num">1</span><span class="sql-keyword">SELECT</span> <span class="sql-string">'Turning data into decisions that matter'</span> <span class="sql-keyword">AS</span> <span class="sql-identifier">mission</span></div>
+                                    <div class="query-line"><span class="query-line-num">1</span><span class="sql-keyword">SELECT</span> <span class="sql-string">'<span data-i18n="mission">Turning data into decisions that matter</span>'</span> <span class="sql-keyword">AS</span> <span class="sql-identifier">mission</span></div>
                                     <div class="query-line"><span class="query-line-num">2</span><span class="sql-keyword">FROM</span> <span class="sql-identifier">minlekib_db</span></div>
                                     <div class="query-line"><span class="query-line-num">3</span><span class="sql-keyword">WHERE</span> name = <span class="sql-string">'Yendouboan MINLEKIB'</span></div>
                                     <div class="query-line"><span class="query-line-num">4</span><span class="sql-indent"></span><span class="sql-keyword">AND</span> role = <span class="sql-string">'<span id="typed-role" aria-live="off"></span>'</span><span class="sql-cursor" id="typing-cursor" aria-hidden="true">|</span></div>
@@ -318,18 +324,18 @@
                             </div>
                             <div class="query-results">
                                 <div class="query-results-header">
-                                    <span>Query results</span>
-                                    <span>1 row returned</span>
+                                    <span data-i18n="queryResults">Query results</span>
+                                    <span data-i18n="rowReturned">1 row returned</span>
                                 </div>
                                 <table>
                                     <thead><tr><th>mission</th></tr></thead>
-                                    <tbody><tr><td>'Turning data into decisions that matter'</td></tr></tbody>
+                                    <tbody><tr><td>'<span data-i18n="mission">Turning data into decisions that matter</span>'</td></tr></tbody>
                                 </table>
                             </div>
                         </div>
                         <div class="hero-visual">
                             <div class="profile-image">
-                                <img src="assets/images/minlekib_yendouboan.jpg" alt="Portrait of Yendouboan MINLEKIB" width="1024" height="1536" fetchpriority="high" />
+                                <img src="assets/images/minlekib_yendouboan.jpg" alt="Portrait of Yendouboan MINLEKIB" data-i18n-alt="portraitAlt" width="1024" height="1536" fetchpriority="high" />
                             </div>
                             <!-- Connect icons -->
                             <div class="hero-social-icons">
@@ -351,7 +357,7 @@
                                         <polyline points="22,6 12,13 2,6" stroke="currentColor" stroke-width="2"/>
                                     </svg>
                                 </a>
-                                <a href="assets/CV_Yendouboan_MINLEKIB.pdf" download="CV_Yendouboan_MINLEKIB.pdf" class="hero-social-icon" id="resume-download" aria-label="Download resume (PDF)" data-tooltip="resume">
+                                <a href="assets/CV_Yendouboan_MINLEKIB.pdf" download="CV_Yendouboan_MINLEKIB.pdf" class="hero-social-icon" id="resume-download" aria-label="Download resume (PDF)" data-i18n-aria="downloadResume" data-tooltip="resume">
                                     <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                                         <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" stroke-width="2"/>
                                         <polyline points="14,2 14,8 20,8" stroke="currentColor" stroke-width="2"/>
@@ -368,13 +374,13 @@
                         <h2 class="section-title">about.sql</h2>
                         <div class="about-content">
                             <div class="about-text">
-                                <p class="about-intro">
+                                <p class="about-intro" data-i18n="aboutIntro">
                                     I'm a data professional passionate about AI, data, and building impactful solutions. I design data pipelines, train models, and build analytics products with a focus on solving real-world problems.
                                 </p>
-                                <p>
+                                <p data-i18n="aboutP2">
                                     I am currently pursuing a Master's degree in Fundamental and Applied Mathematics at Université de Poitiers in France, strengthening my foundations in probability, statistics, and mathematical modeling. Working at the intersection of data, business, and technology, I focus on transforming raw data into actionable insights. What energizes me most is building automated systems and analytical frameworks that empower teams to make smarter, faster decisions.
                                 </p>
-                                <p>
+                                <p data-i18n="aboutP3">
                                     As a Business Data Analyst at TOGOCOM (2024–2026), I improved customer conversion by 15%, increased new acquisitions by 20%, and optimized product availability by 25%, while delivering scalable reporting solutions and real-time dashboards used by decision-makers across the organization.
                                 </p>
                             </div>
@@ -460,7 +466,7 @@
                     <path d="M21.801 10A10 10 0 1 1 17 3.335"/>
                     <path d="m9 11 3 3L22 4"/>
                 </svg>
-                Connected
+                <span data-i18n="connected">Connected</span>
             </div>
         </div>
         <div class="status-bar-right">
@@ -471,7 +477,7 @@
                     <path d="M5 12.859a10 10 0 0 1 14 0"/>
                     <path d="M8.5 16.429a5 5 0 0 1 7 0"/>
                 </svg>
-                Live
+                <span data-i18n="live">Live</span>
             </div>
             <div class="status-item">v1.0.0</div>
         </div>

@@ -49,6 +49,7 @@ The site uses a **database IDE aesthetic** — sections are SQL "files", navigat
 - Sidebar collapses to hamburger overlay on mobile (< 1024px)
 - Semantic HTML with ARIA attributes
 - Keyboard navigation (Alt+1–9 for section jumps, Escape to close sidebar)
+- English / French switch (EN/FR button; remembers the choice, follows the browser language, or force it with `?lang=fr`)
 - JetBrains Mono used throughout for monospace elements
 
 ## Stack

@@ -1,11 +1,98 @@
 // All data is loaded from data.js
 
+// ===== LANGUAGE (EN / FR) =====
+const SUPPORTED_LANGS = ['en', 'fr'];
+let currentLang = detectInitialLanguage();
+
+// Order: ?lang= in the URL, then the visitor's saved choice, then the browser language.
+function detectInitialLanguage() {
+    const fromUrl = new URLSearchParams(window.location.search).get('lang');
+    if (SUPPORTED_LANGS.includes(fromUrl)) return fromUrl;
+    try {
+        const saved = localStorage.getItem('lang');
+        if (SUPPORTED_LANGS.includes(saved)) return saved;
+    } catch (e) { /* storage unavailable (private mode) */ }
+    return (navigator.language || 'en').toLowerCase().startsWith('fr') ? 'fr' : 'en';
+}
+
+// Returns the value for the current language: { en, fr } objects are resolved, plain values pass through.
+function tr(value, lang = currentLang) {
+    if (value && typeof value === 'object' && !Array.isArray(value)) {
+        return value[lang] ?? value.en;
+    }
+    return value;
+}
+
+function ui(key) {
+    return UIStrings[currentLang][key] ?? UIStrings.en[key] ?? key;
+}
+
+// "Apr 2024" → "avr. 2024", "Present" → "Présent"
+function formatDate(dateString) {
+    if (dateString === 'Present') return ui('present');
+    return dateString.replace(/[A-Z][a-z]{2}/, m => {
+        const i = MonthNames.en.indexOf(m);
+        return i === -1 ? m : MonthNames[currentLang][i];
+    });
+}
+
+// Applies the language to the static parts of index.html
+function applyStaticTranslations() {
+    document.documentElement.lang = currentLang;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        el.textContent = ui(el.dataset.i18n);
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+        el.setAttribute('aria-label', ui(el.dataset.i18nAria));
+    });
+    document.querySelectorAll('[data-i18n-alt]').forEach(el => {
+        el.setAttribute('alt', ui(el.dataset.i18nAlt));
+    });
+    document.querySelectorAll('.lang-switch').forEach(btn => {
+        btn.setAttribute('aria-label', ui('switchLang'));
+        btn.setAttribute('title', ui('switchLang'));
+        btn.querySelectorAll('[data-lang]').forEach(opt => {
+            opt.classList.toggle('active', opt.dataset.lang === currentLang);
+        });
+    });
+}
+
+function renderContent() {
+    applyStaticTranslations();
+    renderProjects();
+    renderAppearances();
+    renderSkills();
+    renderAcknowledgements();
+    generateExperienceCards();
+}
+
+function setLanguage(lang) {
+    if (!SUPPORTED_LANGS.includes(lang) || lang === currentLang) return;
+    currentLang = lang;
+    try { localStorage.setItem('lang', lang); } catch (e) { /* ignore */ }
+    const url = new URL(window.location.href);
+    if (url.searchParams.has('lang')) {
+        url.searchParams.set('lang', lang);
+        history.replaceState(null, '', url);
+    }
+    renderContent();
+    restartTypingEffect();
+}
+
+function initializeLanguageSwitch() {
+    document.querySelectorAll('.lang-switch').forEach(btn => {
+        btn.addEventListener('click', () => setLanguage(currentLang === 'en' ? 'fr' : 'en'));
+    });
+}
+
 // DOM Content Loaded Event
 document.addEventListener('DOMContentLoaded', function() {
     initializeApp();
 });
 
 function initializeApp() {
+    applyStaticTranslations();
+    initializeLanguageSwitch();
     renderProjects();
     renderAppearances();
     renderSkills();
@@ -196,11 +283,19 @@ function initializeAnimations() {
 }
 
 // ===== TYPING EFFECT =====
+let typingTimer = null;
+
+function restartTypingEffect() {
+    clearTimeout(typingTimer);
+    initializeTypingEffect();
+}
+
 function initializeTypingEffect() {
     const el = document.getElementById('typed-role');
     if (!el) return;
 
-    const roles = TypingRoles;
+    const roles = tr(TypingRoles);
+    const setTimeout = (fn, ms) => { typingTimer = window.setTimeout(fn, ms); };
 
     // Respect users who prefer reduced motion: show the first role, no animation
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -320,7 +415,7 @@ function initializeResumeDownload() {
         if (btn) {
             // The elements are real <a download> links; we only add feedback.
             btn.addEventListener('click', function() {
-                showNotification('Resume download started!', 'success');
+                showNotification(ui('resumeStarted'), 'success');
             });
         }
     });
@@ -344,41 +439,38 @@ function generateExperienceCards() {
     const experienceHTML = ExperiencesData.map((exp, index) => `
         <div class="experience-card${exp.logo ? ' has-logo' : ''}" data-index="${index}" role="button" tabindex="0"
              aria-expanded="false" aria-controls="exp-content-${index}">
-            ${exp.logo ? `<img src="${exp.logo}" class="experience-logo" alt="${exp.organization} logo">` : ''}
+            ${exp.logo ? `<img src="${exp.logo}" class="experience-logo" alt="${tr(exp.organization)} logo">` : ''}
             <div class="experience-header">
                 <div class="experience-meta">
                     <div class="experience-title">
-                        <h3>${exp.organization}</h3>
-                        <h4>${exp.role}</h4>
+                        <h3>${tr(exp.organization)}</h3>
+                        <h4>${tr(exp.role)}</h4>
                     </div>
                     <div class="experience-dates">
-                        <span class="date-full">${exp.from_date} - ${exp.to_date}</span>
-                        <span class="date-mobile">${formatDateForMobile(exp.from_date)} - ${formatDateForMobile(exp.to_date)}</span>
+                        <span class="date-full">${formatDate(exp.from_date)} – ${formatDate(exp.to_date)}</span>
+                        <span class="date-mobile">${formatDate(exp.from_date)} – ${formatDate(exp.to_date)}</span>
                     </div>
                 </div>
             </div>
             <div class="experience-content" id="exp-content-${index}">
                 <div class="experience-content-inner">
-                    <div class="experience-description">${exp.description.split('\n').map(line => `<div class="experience-bullet">${parseMarkdownLinks(line)}</div>`).join('')}</div>
+                    <div class="experience-description">${[].concat(tr(exp.description)).map(line => `<div class="experience-bullet">${parseMarkdownLinks(line)}</div>`).join('')}</div>
                 </div>
             </div>
         </div>
     `).join('');
 
+    const expanded = new Set(
+        Array.from(timeline.querySelectorAll('.experience-card.expanded')).map(c => c.dataset.index)
+    );
     timeline.innerHTML = experienceHTML;
-}
-
-function formatDateForMobile(dateString) {
-    const monthMap = {
-        'January': 'Jan', 'February': 'Feb', 'March': 'Mar', 'April': 'Apr',
-        'May': 'May', 'June': 'Jun', 'July': 'Jul', 'August': 'Aug',
-        'September': 'Sep', 'October': 'Oct', 'November': 'Nov', 'December': 'Dec'
-    };
-    let formatted = dateString;
-    for (const [full, short] of Object.entries(monthMap)) {
-        formatted = formatted.replace(full, short);
-    }
-    return formatted;
+    expanded.forEach(i => {
+        const card = timeline.querySelector(`.experience-card[data-index="${i}"]`);
+        if (card) {
+            card.classList.add('expanded');
+            card.setAttribute('aria-expanded', 'true');
+        }
+    });
 }
 
 function setupExperienceInteractions() {
@@ -423,7 +515,7 @@ const _ICONS = {
 
 function renderLinks(links) {
     return links.map(link => `
-        <a href="${link.url}" class="project-icon-link" target="_blank" rel="noopener noreferrer" data-tooltip="${LINK_TOOLTIPS[link.type] || link.type}" aria-label="${LINK_TOOLTIPS[link.type] || link.type}">
+        <a href="${link.url}" class="project-icon-link" target="_blank" rel="noopener noreferrer" data-tooltip="${tr(LINK_TOOLTIPS[link.type]) || link.type}" aria-label="${tr(LINK_TOOLTIPS[link.type]) || link.type}">
             ${_ICONS[link.type] || ''}
         </a>
     `).join('');
@@ -437,15 +529,15 @@ function renderProjects() {
         <div class="project-card">
             <div class="project-image">
                 ${project.image
-                    ? `<img src="${project.image}" alt="${project.title}" loading="lazy" decoding="async" onerror="this.remove()" />`
+                    ? `<img src="${project.image}" alt="${tr(project.title)}" loading="lazy" decoding="async" onerror="this.remove()" />`
                     : ''}
                 <span class="project-image-placeholder" aria-hidden="true">
-                    <span class="sql-keyword">SELECT</span> * <span class="sql-keyword">FROM</span> ${project.title.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '')};
+                    <span class="sql-keyword">SELECT</span> * <span class="sql-keyword">FROM</span> ${tr(project.title, 'en').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '')};
                 </span>
             </div>
             <div class="project-content">
-                <h3 class="project-title">${project.title}</h3>
-                <p class="project-description">${project.description}</p>
+                <h3 class="project-title">${tr(project.title)}</h3>
+                <p class="project-description">${tr(project.description)}</p>
                 <div class="project-icon-links">
                     ${renderLinks(project.links)}
                 </div>
@@ -461,13 +553,12 @@ function renderAppearances() {
     container.innerHTML = PortfolioData.filter(i => i.type === 'appearance').map(item => `
         <div class="appearances-card">
             <div class="appearances-header">
-                <div class="appearances-badge" data-badge="${item.badge}">${item.badge}</div>
-                <h3 class="appearances-title">${item.title}</h3>
-
-                <p class="appearances-organization">${item.organization}</p>
+                <div class="appearances-badge" data-badge="${tr(item.badge)}">${tr(item.badge)}</div>
+                <h3 class="appearances-title">${tr(item.title)}</h3>
+                <p class="appearances-organization">${tr(item.organization)}</p>
             </div>
             <div class="appearances-content">
-                <p class="appearances-description">${item.description}</p>
+                <p class="appearances-description">${tr(item.description)}</p>
                 ${item.links.length ? `
                 <div class="project-icon-links">
                     ${renderLinks(item.links)}
@@ -484,9 +575,9 @@ function renderSkills() {
     container.innerHTML = SkillsData.map((row, i) => `
         <div class="skills-result-row">
             <span class="result-row-num">${i + 1}</span>
-            <span class="skills-row-category">${row.category}</span>
+            <span class="skills-row-category">${tr(row.category)}</span>
             <div class="skills-row-tags">
-                ${row.tags.map(tag => `<span class="skill-tag">${tag}</span>`).join('')}
+                ${row.tags.map(tag => `<span class="skill-tag">${tr(tag)}</span>`).join('')}
             </div>
         </div>
     `).join('');
