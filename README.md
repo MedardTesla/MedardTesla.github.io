@@ -32,7 +32,7 @@ The site uses a **database IDE aesthetic** — sections are SQL "files", navigat
 - **Tab bar** — open tabs per section, active tab follows scroll
 - **Status bar** — shows `minlekib_db · Connected · Live` at the bottom
 - **Hero** — SQL query block with syntax highlighting and blinking cursor
-- **Dark IDE palette** — CSS color variables throughout; no light/dark toggle
+- **Dark & light themes** — CSS color variables throughout, with a sun/moon toggle (follows the system preference by default)
 
 ## Features
 

@@ -48,6 +48,7 @@ function applyStaticTranslations() {
     document.querySelectorAll('[data-i18n-alt]').forEach(el => {
         el.setAttribute('alt', ui(el.dataset.i18nAlt));
     });
+    updateThemeToggleLabels();
     document.querySelectorAll('.lang-switch').forEach(btn => {
         btn.setAttribute('aria-label', ui('switchLang'));
         btn.setAttribute('title', ui('switchLang'));
@@ -55,6 +56,35 @@ function applyStaticTranslations() {
             opt.classList.toggle('active', opt.dataset.lang === currentLang);
         });
     });
+}
+
+// ===== THEME (dark / light) =====
+// The initial theme is set by the inline script in <head>, before first paint.
+function currentTheme() {
+    return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+}
+
+function updateThemeToggleLabels() {
+    const label = ui(currentTheme() === 'light' ? 'themeToDark' : 'themeToLight');
+    document.querySelectorAll('.theme-toggle').forEach(btn => {
+        btn.setAttribute('aria-label', label);
+        btn.setAttribute('title', label);
+    });
+}
+
+function setTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    try { localStorage.setItem('theme', theme); } catch (e) { /* ignore */ }
+    const meta = document.getElementById('meta-theme-color');
+    if (meta) meta.setAttribute('content', theme === 'light' ? '#f6f7f9' : '#060709');
+    updateThemeToggleLabels();
+}
+
+function initializeThemeToggle() {
+    document.querySelectorAll('.theme-toggle').forEach(btn => {
+        btn.addEventListener('click', () => setTheme(currentTheme() === 'light' ? 'dark' : 'light'));
+    });
+    updateThemeToggleLabels();
 }
 
 function renderContent() {
@@ -93,6 +123,7 @@ document.addEventListener('DOMContentLoaded', function() {
 function initializeApp() {
     applyStaticTranslations();
     initializeLanguageSwitch();
+    initializeThemeToggle();
     renderProjects();
     renderAppearances();
     renderSkills();

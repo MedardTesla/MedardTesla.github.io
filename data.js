@@ -21,6 +21,8 @@ const UIStrings = {
     portraitAlt: 'Portrait of Yendouboan MINLEKIB',
     resumeStarted: 'Resume download started!',
     switchLang: 'Passer le site en français',
+    themeToLight: 'Switch to light mode',
+    themeToDark: 'Switch to dark mode',
     present: 'Present'
   },
   fr: {
@@ -38,6 +40,8 @@ const UIStrings = {
     portraitAlt: 'Portrait de Yendouboan MINLEKIB',
     resumeStarted: 'Téléchargement du CV démarré !',
     switchLang: 'Switch the site to English',
+    themeToLight: 'Passer en mode clair',
+    themeToDark: 'Passer en mode sombre',
     present: 'Présent'
   }
 };

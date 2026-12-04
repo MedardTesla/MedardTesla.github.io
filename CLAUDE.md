@@ -33,7 +33,7 @@ All portfolio content (projects, experience, skills, appearances) lives in `data
 
 `script.js` handles initialization, sidebar/tab interaction, scroll-synced navigation, typing animations, keyboard shortcuts (Alt+1–9 jumps to the Nth visible tab), and mobile overlay logic.
 
-**Design concept:** the site mimics a database IDE (DBeaver/pgAdmin aesthetic) — sidebar file explorer, tab bar with `.sql` filenames, SQL hero block, status bar footer. The color palette uses CSS variables defined at the top of `styles.css`.
+**Design concept:** the site mimics a database IDE (DBeaver/pgAdmin aesthetic) — sidebar file explorer, tab bar with `.sql` filenames, SQL hero block, status bar footer. The color palette uses CSS variables defined at the top of `styles.css`: dark by default, overridden by `:root[data-theme="light"]`. The theme is set before first paint by an inline script in `<head>` and toggled by `.theme-toggle` in `script.js`.
 
 ### React Sub-project (`/react-portfolio/`)
 A separate Vite + React 19 app. Currently minimal — appears to be an alternative implementation in progress. It has its own `package.json` and is independent from the main portfolio.
