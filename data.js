@@ -2,7 +2,7 @@
 // Each line of `description` becomes a bullet point. Markdown links [text](url) are supported.
 const ExperiencesData = [
   {
-    organization: "Université de Poitiers (Lomé, Togo)",
+    organization: "Université de Poitiers (France)",
     role: "MSc Fundamental and Applied Mathematics",
     from_date: "2026",
     to_date: "Present",
