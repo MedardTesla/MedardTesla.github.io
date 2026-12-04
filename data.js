@@ -2,10 +2,19 @@
 // Each line of `description` becomes a bullet point. Markdown links [text](url) are supported.
 const ExperiencesData = [
   {
+    organization: "Université de Poitiers (Lomé, Togo)",
+    role: "MSc Fundamental and Applied Mathematics",
+    from_date: "2026",
+    to_date: "Present",
+    description: [
+      "Relevant courses: integration and probability, statistics, mathematical modeling, advanced linear algebra, Python."
+    ].join("\n")
+  },
+  {
     organization: "TOGOCOM - AXIAN Telecom",
     role: "Business Data Analyst",
     from_date: "Apr 2024",
-    to_date: "Present",
+    to_date: "Jul 2026",
     description: [
       "Designed, built, and maintained weekly, monthly, and ad hoc reporting models on commercial agency performance, providing detailed insights for teams and management.",
       "Analyzed and monitored customer conversion rates by agency, zone, and region, achieving a 15% improvement through in-depth analysis (PostgreSQL, Power BI, Python, statistics).",
