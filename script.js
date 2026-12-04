@@ -10,6 +10,7 @@ function initializeApp() {
     renderAppearances();
     renderSkills();
     renderAcknowledgements();
+    hideEmptySections();
     initializeSidebar();
     initializeIDETabs();
     initializeMobileSidebar();
@@ -57,7 +58,9 @@ function toggleFolder(folderId) {
     const chevronId = folderId.replace('-folder', '-chevron');
     const chevron = document.getElementById(chevronId);
 
-    children.classList.toggle('open');
+    const isOpen = children.classList.toggle('open');
+    const header = document.querySelector(`[aria-controls="${folderId}"]`);
+    if (header) header.setAttribute('aria-expanded', String(isOpen));
     if (chevron) {
         chevron.classList.toggle('open');
     }
@@ -158,6 +161,7 @@ function openMobileSidebar() {
     const overlay = document.getElementById('sidebar-overlay');
     sidebar.classList.add('open');
     overlay.classList.add('active');
+    document.getElementById('mobile-hamburger')?.setAttribute('aria-expanded', 'true');
 }
 
 function closeMobileSidebar() {
@@ -165,6 +169,7 @@ function closeMobileSidebar() {
     const overlay = document.getElementById('sidebar-overlay');
     sidebar.classList.remove('open');
     overlay.classList.remove('active');
+    document.getElementById('mobile-hamburger')?.setAttribute('aria-expanded', 'false');
 }
 
 // ===== ANIMATIONS =====
@@ -196,6 +201,12 @@ function initializeTypingEffect() {
     if (!el) return;
 
     const roles = TypingRoles;
+
+    // Respect users who prefer reduced motion: show the first role, no animation
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        el.textContent = roles[0];
+        return;
+    }
     let roleIndex = 0;
     let charIndex = 0;
     let isDeleting = false;
@@ -236,6 +247,7 @@ function initializeTypingEffect() {
 // ===== NOTIFICATION =====
 function showNotification(message, type = 'info') {
     const notification = document.createElement('div');
+    notification.setAttribute('role', 'status');
     notification.textContent = message;
 
     const colors = {
@@ -283,16 +295,10 @@ function showNotification(message, type = 'info') {
 // ===== KEYBOARD NAVIGATION =====
 function initializeKeyboardNavigation() {
     document.addEventListener('keydown', function(e) {
-        if (e.altKey) {
-            const sectionMap = {
-                '1': 'home',
-                '2': 'about',
-                '3': 'experience',
-                '4': 'projects',
-                '5': 'appearances',
-                '6': 'skills',
-            };
-            const sectionId = sectionMap[e.key];
+        if (e.altKey && /^[1-9]$/.test(e.key)) {
+            const tabs = document.querySelectorAll('.ide-tab[data-section]');
+            const tab = tabs[Number(e.key) - 1];
+            const sectionId = tab && tab.getAttribute('data-section');
             if (sectionId) {
                 e.preventDefault();
                 scrollToSection(sectionId);
@@ -312,36 +318,14 @@ function initializeResumeDownload() {
     ['resume-download', 'sidebar-resume-download'].forEach(function(id) {
         const btn = document.getElementById(id);
         if (btn) {
-            btn.addEventListener('click', function(e) {
-                e.preventDefault();
-                downloadResumeFromGoogleDrive();
+            // The elements are real <a download> links; we only add feedback.
+            btn.addEventListener('click', function() {
+                showNotification('Resume download started!', 'success');
             });
         }
     });
 }
 
-function downloadResumeFromGoogleDrive() {
-    const link = document.createElement('a');
-    link.href = 'assets/CV _ Yendouboan_MINLEKIB.pdf';
-    link.download = 'CV_Yendouboan_MINLEKIB.pdf';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    showNotification('Téléchargement du CV démarré !', 'success');
-}
-
-function extractGoogleDriveFileId(url) {
-    const patterns = [
-        /\/document\/d\/([a-zA-Z0-9-_]+)/,
-        /id=([a-zA-Z0-9-_]+)/,
-        /\/file\/d\/([a-zA-Z0-9-_]+)/
-    ];
-    for (const pattern of patterns) {
-        const match = url.match(pattern);
-        if (match) return match[1];
-    }
-    return null;
-}
 
 // ===== EXPERIENCE SECTION =====
 function initializeExperience() {
@@ -439,7 +423,7 @@ const _ICONS = {
 
 function renderLinks(links) {
     return links.map(link => `
-        <a href="${link.url}" class="project-icon-link" target="_blank" rel="noopener noreferrer" data-tooltip="${LINK_TOOLTIPS[link.type] || link.type}">
+        <a href="${link.url}" class="project-icon-link" target="_blank" rel="noopener noreferrer" data-tooltip="${LINK_TOOLTIPS[link.type] || link.type}" aria-label="${LINK_TOOLTIPS[link.type] || link.type}">
             ${_ICONS[link.type] || ''}
         </a>
     `).join('');
@@ -452,7 +436,12 @@ function renderProjects() {
     container.innerHTML = PortfolioData.filter(i => i.type === 'project').map(project => `
         <div class="project-card">
             <div class="project-image">
-                <img src="${project.image}" alt="${project.title}" />
+                ${project.image
+                    ? `<img src="${project.image}" alt="${project.title}" loading="lazy" decoding="async" onerror="this.remove()" />`
+                    : ''}
+                <span class="project-image-placeholder" aria-hidden="true">
+                    <span class="sql-keyword">SELECT</span> * <span class="sql-keyword">FROM</span> ${project.title.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '')};
+                </span>
             </div>
             <div class="project-content">
                 <h3 class="project-title">${project.title}</h3>
@@ -513,6 +502,21 @@ function renderAcknowledgements() {
             <a href="${person.url}" class="ack-result-name" target="_blank" rel="noopener noreferrer">${person.name}</a>
         </div>
     `).join('');
+}
+
+// ===== HIDE EMPTY SECTIONS =====
+// Removes a section (and its tab + sidebar entry) when it has no data,
+// so visitors never land on an empty table.
+function hideEmptySections() {
+    const emptyChecks = {
+        appearances: () => !PortfolioData.some(i => i.type === 'appearance'),
+        acknowledgements: () => AcknowledgementsData.length === 0,
+    };
+    Object.entries(emptyChecks).forEach(([id, isEmpty]) => {
+        if (!isEmpty()) return;
+        document.querySelectorAll(`#${id}, .ide-tab[data-section="${id}"], .tree-child[data-section="${id}"]`)
+            .forEach(el => el.remove());
+    });
 }
 
 // ===== ERROR HANDLING =====

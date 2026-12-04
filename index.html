@@ -4,38 +4,31 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Yendouboan MINLEKIB | MedardTesla</title>
-    <meta name="description" content="Yendouboan MINLEKIB est un Data Analyst et Data Scientist basé à Lomé, Togo. Spécialisé en analyse de données, machine learning, Power BI, Python, SQL et ingénierie des données. Beta Microsoft Student Ambassador.">
+    <meta name="description" content="Yendouboan MINLEKIB is a Data Analyst and Data Scientist based in Lomé, Togo, specializing in data analysis, machine learning, Power BI, Python, SQL and data engineering. Beta Microsoft Student Ambassador.">
 
     <!-- SEO Meta Tags -->
     <meta name="keywords" content="data analyst, data scientist, python, sql, power bi, machine learning, tableau, snowflake, bigquery, azure, dbt, airflow, business intelligence, data engineering, togo, microsoft ambassador">
     <meta name="author" content="Yendouboan MINLEKIB">
     <meta name="robots" content="index, follow">
-    <meta name="language" content="en-US">
-    <meta name="revisit-after" content="7 days">
-    <meta name="distribution" content="global">
-    <meta name="rating" content="general">
 
     <!-- Open Graph Meta Tags for Social Media -->
     <meta property="og:title" content="Yendouboan MINLEKIB - Data Analyst | Data Scientist">
-    <meta property="og:description" content="Data Analyst et Data Scientist spécialisé en Python, SQL, Power BI, machine learning et ingénierie des données. Beta Microsoft Student Ambassador.">
+    <meta property="og:description" content="Data Analyst and Data Scientist specializing in Python, SQL, Power BI, machine learning and data engineering. Beta Microsoft Student Ambassador.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://medardtesla.github.io/">
     <meta property="og:site_name" content="Yendouboan MINLEKIB Portfolio">
     <meta property="og:image" content="https://medardtesla.github.io/assets/images/minlekib_yendouboan.jpg">
     <meta property="og:image:alt" content="Yendouboan MINLEKIB - Data Analyst">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:locale" content="fr_FR">
+    <meta property="og:image:width" content="1024">
+    <meta property="og:image:height" content="1536">
+    <meta property="og:locale" content="en_US">
 
     <!-- Twitter Card Meta Tags -->
-    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Yendouboan MINLEKIB - Data Analyst | Data Scientist">
-    <meta name="twitter:description" content="Data Analyst et Data Scientist spécialisé en Python, SQL, Power BI et machine learning. Beta Microsoft Student Ambassador.">
+    <meta name="twitter:description" content="Data Analyst and Data Scientist specializing in Python, SQL, Power BI and machine learning. Beta Microsoft Student Ambassador.">
     <meta name="twitter:image" content="https://medardtesla.github.io/assets/images/minlekib_yendouboan.jpg">
     <meta name="twitter:image:alt" content="Yendouboan MINLEKIB - Data Analyst">
-
-    <!-- LinkedIn Meta Tags -->
-    <meta property="article:author" content="https://www.linkedin.com/in/yminlekib/">
 
     <!-- Schema.org Structured Data -->
     <script type="application/ld+json">
@@ -67,23 +60,24 @@
         "Cloud Computing"
       ],
       "alumniOf": "Université de Lomé",
-      "description": "Data Analyst et Data Scientist spécialisé en Python, SQL, Power BI, machine learning et ingénierie des données. Beta Microsoft Student Ambassador, passionné par la transformation des données en insights stratégiques."
+      "description": "Data Analyst and Data Scientist specializing in Python, SQL, Power BI, machine learning and data engineering. Beta Microsoft Student Ambassador, passionate about turning data into strategic insights."
     }
     </script>
 
     <!-- Additional SEO Meta Tags -->
-    <meta name="theme-color" content="#1a1d27">
-    <meta name="msapplication-TileColor" content="#1a1d27">
-    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#060709">
+    <meta name="msapplication-TileColor" content="#060709">
+    <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Yendouboan MINLEKIB">
 
     <!-- Canonical URL -->
     <link rel="canonical" href="https://medardtesla.github.io/">
-    <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="apple-touch-icon" href="favicons/favicon-32x32.png">
 
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="favicons/favicon.ico">
@@ -94,7 +88,7 @@
 
     <!-- Mobile header (visible < 1024px) -->
     <header class="mobile-header">
-        <button class="mobile-hamburger" id="mobile-hamburger" aria-label="Toggle sidebar">
+        <button class="mobile-hamburger" id="mobile-hamburger" aria-label="Toggle navigation" aria-controls="ide-sidebar" aria-expanded="false">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <line x1="3" y1="6" x2="21" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
                 <line x1="3" y1="12" x2="21" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
@@ -127,7 +121,7 @@
 
                 <!-- queries folder -->
                 <div class="tree-folder">
-                    <button class="tree-folder-header" onclick="toggleFolder('queries-folder')">
+                    <button class="tree-folder-header" onclick="toggleFolder('queries-folder')" aria-expanded="true" aria-controls="queries-folder">
                         <svg class="tree-chevron open" id="queries-chevron" width="10" height="10" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
@@ -172,7 +166,7 @@
 
                 <!-- connect folder -->
                 <div class="tree-folder">
-                    <button class="tree-folder-header" onclick="toggleFolder('connect-folder')">
+                    <button class="tree-folder-header" onclick="toggleFolder('connect-folder')" aria-expanded="true" aria-controls="connect-folder">
                         <svg class="tree-chevron open" id="connect-chevron" width="10" height="10" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
@@ -207,14 +201,14 @@
                             </svg>
                             email
                         </a>
-                        <button class="tree-child sidebar-connect-link" id="sidebar-resume-download" style="width:100%;background:none;border:none;text-align:left;cursor:pointer;">
+                        <a href="assets/CV_Yendouboan_MINLEKIB.pdf" download="CV_Yendouboan_MINLEKIB.pdf" class="tree-child sidebar-connect-link" id="sidebar-resume-download">
                             <span class="tree-child-spacer"></span>
                             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="color:var(--text-muted);flex-shrink:0;">
                                 <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" stroke-width="2"/>
                                 <polyline points="14,2 14,8 20,8" stroke="currentColor" stroke-width="2"/>
                             </svg>
                             resume
-                        </button>
+                        </a>
                     </div>
                 </div>
             </div>
@@ -287,7 +281,7 @@
                             <div class="query-editor">
                                 <div class="query-editor-titlebar">
                                     <span class="query-editor-filename">home.sql</span>
-                                    <div class="query-editor-toolbar">
+                                    <div class="query-editor-toolbar" aria-hidden="true">
                                         <div class="query-editor-tool query-editor-tool--primary">
                                             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <polygon points="5 3 19 12 5 21 5 3" stroke="currentColor" stroke-width="1.5" fill="currentColor"/>
@@ -319,7 +313,7 @@
                                     <div class="query-line"><span class="query-line-num">1</span><span class="sql-keyword">SELECT</span> <span class="sql-string">'Turning data into decisions that matter'</span> <span class="sql-keyword">AS</span> <span class="sql-identifier">mission</span></div>
                                     <div class="query-line"><span class="query-line-num">2</span><span class="sql-keyword">FROM</span> <span class="sql-identifier">minlekib_db</span></div>
                                     <div class="query-line"><span class="query-line-num">3</span><span class="sql-keyword">WHERE</span> name = <span class="sql-string">'Yendouboan MINLEKIB'</span></div>
-                                    <div class="query-line"><span class="query-line-num">4</span><span class="sql-indent"></span><span class="sql-keyword">AND</span> <span style="color: white;">role =</span> <span class="sql-string">'<span id="typed-role"></span>'</span><span class="sql-cursor" id="typing-cursor">|</span></div>
+                                    <div class="query-line"><span class="query-line-num">4</span><span class="sql-indent"></span><span class="sql-keyword">AND</span> role = <span class="sql-string">'<span id="typed-role" aria-live="off"></span>'</span><span class="sql-cursor" id="typing-cursor" aria-hidden="true">|</span></div>
                                 </div>
                             </div>
                             <div class="query-results">
@@ -335,7 +329,7 @@
                         </div>
                         <div class="hero-visual">
                             <div class="profile-image">
-                                <img src="assets/images/minlekib_yendouboan.jpg" alt="Yendouboan MINLEKIB Profile" />
+                                <img src="assets/images/minlekib_yendouboan.jpg" alt="Portrait of Yendouboan MINLEKIB" width="1024" height="1536" fetchpriority="high" />
                             </div>
                             <!-- Connect icons -->
                             <div class="hero-social-icons">
@@ -357,12 +351,12 @@
                                         <polyline points="22,6 12,13 2,6" stroke="currentColor" stroke-width="2"/>
                                     </svg>
                                 </a>
-                                <button class="hero-social-icon" id="resume-download" aria-label="Resume" data-tooltip="resume">
+                                <a href="assets/CV_Yendouboan_MINLEKIB.pdf" download="CV_Yendouboan_MINLEKIB.pdf" class="hero-social-icon" id="resume-download" aria-label="Download resume (PDF)" data-tooltip="resume">
                                     <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                                         <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" stroke-width="2"/>
                                         <polyline points="14,2 14,8 20,8" stroke="currentColor" stroke-width="2"/>
                                     </svg>
-                                </button>
+                                </a>
                             </div>
                         </div>
                     </div>
@@ -375,11 +369,14 @@
                         <div class="about-content">
                             <div class="about-text">
                                 <p class="about-intro">
-                                    I'm a developer passionate about AI, data, and building impactful solutions. I design data pipelines, train models, and ship full-stack applications with a focus on solving real-world problems.
-                                    <br><br>
-                                    Now operating at the intersection of data, business, and technology, he focuses on transforming raw data into actionable insights that drive commercial performance. What energizes him most is building automated systems and analytical frameworks that empower teams to make smarter, faster decisions.
-                                    <br>
-                                    Through his work, he has improved customer conversion by 15%, increased new acquisitions by 20%, and optimized product availability by 25%, while delivering scalable reporting solutions and real-time dashboards used by decision-makers across the organization.
+                                    I'm a data professional passionate about AI, data, and building impactful solutions. I design data pipelines, train models, and build analytics products with a focus on solving real-world problems.
+                                </p>
+                                <p>
+                                    Working at the intersection of data, business, and technology, I focus on transforming raw data into actionable insights that drive commercial performance. What energizes me most is building automated systems and analytical frameworks that empower teams to make smarter, faster decisions.
+                                </p>
+                                <p>
+                                    Through my work, I have improved customer conversion by 15%, increased new acquisitions by 20%, and optimized product availability by 25%, while delivering scalable reporting solutions and real-time dashboards used by decision-makers across the organization.
+                                </p>
                             </div>
                         </div>
                     </div>
@@ -403,7 +400,7 @@
                     </div>
                 </section>
 
-                <!-- ===== SPEAKING ===== -->
+                <!-- ===== APPEARANCES ===== -->
                 <section id="appearances" class="appearances">
                     <div class="container">
                         <h2 class="section-title">appearances.sql</h2>
@@ -427,7 +424,7 @@
                 </section>
 
                 <!-- ===== ACKNOWLEDGMENTS ===== -->
-                <section class="acknowledgments-section">
+                <section id="acknowledgements" class="acknowledgments-section">
                     <div class="container">
                         <h2 class="section-title">acknowledgements.sql</h2>
                         <div class="acknowledgments">
@@ -450,7 +447,7 @@
     <footer class="status-bar">
         <div class="status-bar-left">
             <div class="status-item">
-                <svg class="live-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <svg class="live-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                     <ellipse cx="12" cy="5" rx="9" ry="3" stroke="currentColor" stroke-width="2"/>
                     <path d="M3 5v4c0 1.657 4.03 3 9 3s9-1.343 9-3V5" stroke="currentColor" stroke-width="2"/>
                     <path d="M3 9v4c0 1.657 4.03 3 9 3s9-1.343 9-3V9" stroke="currentColor" stroke-width="2"/>
