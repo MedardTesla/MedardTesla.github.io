@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+<rect width="1280" height="720" fill="#0b0d11"/>
+<text x="64" y="84" font-family="JetBrains Mono, monospace" font-size="30" fill="#b180fc" font-weight="700">SELECT <tspan fill="#dadee5">feature, importance</tspan> FROM <tspan fill="#23bb7d">churn_model</tspan>;</text>
+<text x="64" y="124" font-family="JetBrains Mono, monospace" font-size="20" fill="#79818d">-- classification model · drivers of customer churn</text>
+<text x="400" y="196" font-family="JetBrains Mono, monospace" font-size="20" fill="#dadee5" text-anchor="end">contract_month_to_month</text>
+<rect x="420" y="170" width="560" height="38" rx="4" fill="#1f2227"/>
+<rect x="420" y="170" width="515" height="38" rx="4" fill="#ff6741"/>
+<text x="400" y="252" font-family="JetBrains Mono, monospace" font-size="20" fill="#dadee5" text-anchor="end">tenure_months</text>
+<rect x="420" y="226" width="560" height="38" rx="4" fill="#1f2227"/>
+<rect x="420" y="226" width="437" height="38" rx="4" fill="#ff6741"/>
+<text x="400" y="308" font-family="JetBrains Mono, monospace" font-size="20" fill="#dadee5" text-anchor="end">total_charges</text>
+<rect x="420" y="282" width="560" height="38" rx="4" fill="#1f2227"/>
+<rect x="420" y="282" width="342" height="38" rx="4" fill="#dfa11a"/>
+<text x="400" y="364" font-family="JetBrains Mono, monospace" font-size="20" fill="#dadee5" text-anchor="end">monthly_charges</text>
+<rect x="420" y="338" width="560" height="38" rx="4" fill="#1f2227"/>
+<rect x="420" y="338" width="302" height="38" rx="4" fill="#dfa11a"/>
+<text x="400" y="420" font-family="JetBrains Mono, monospace" font-size="20" fill="#dadee5" text-anchor="end">tech_support_none</text>
+<rect x="420" y="394" width="560" height="38" rx="4" fill="#1f2227"/>
+<rect x="420" y="394" width="230" height="38" rx="4" fill="#23bb7d"/>
+<text x="400" y="476" font-family="JetBrains Mono, monospace" font-size="20" fill="#dadee5" text-anchor="end">payment_e_check</text>
+<rect x="420" y="450" width="560" height="38" rx="4" fill="#1f2227"/>
+<rect x="420" y="450" width="185" height="38" rx="4" fill="#23bb7d"/>
+<text x="400" y="532" font-family="JetBrains Mono, monospace" font-size="20" fill="#dadee5" text-anchor="end">fiber_optic</text>
+<rect x="420" y="506" width="560" height="38" rx="4" fill="#1f2227"/>
+<rect x="420" y="506" width="146" height="38" rx="4" fill="#23bb7d"/>
+<circle cx="1135" cy="360" r="70" fill="none" stroke="#1f2227" stroke-width="26"/>
+<circle cx="1135" cy="360" r="70" fill="none" stroke="#ff6741" stroke-width="26" stroke-dasharray="116.6 439.8" transform="rotate(-90 1135 360)"/>
+<text x="1135" y="370" font-family="JetBrains Mono, monospace" font-size="30" fill="#dadee5" text-anchor="middle" font-weight="700">churn</text>
+<text x="1135" y="482" font-family="JetBrains Mono, monospace" font-size="18" fill="#79818d" text-anchor="middle">vs retained</text>
+<text x="64" y="672" font-family="JetBrains Mono, monospace" font-size="18" fill="#79818d">Python · Pandas · Scikit-learn · Seaborn · Matplotlib</text>
+</svg>

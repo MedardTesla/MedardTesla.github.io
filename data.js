@@ -78,7 +78,7 @@ const PortfolioData = [
     type: 'project',
     title: 'Customer Churn Prediction',
     description: "Exploratory data analysis to identify the factors driving churn, then development and training of classification models (Logistic Regression, Random Forest, Gradient Boosting) to predict it (Python, Pandas, Scikit-learn, Seaborn, Matplotlib).",
-    image: '',
+    image: 'assets/images/projects/churn.svg',
     links: [
       { type: 'github', url: 'https://github.com/MedardTesla/Customers-Churn-Prediction' }
     ]
@@ -87,7 +87,7 @@ const PortfolioData = [
     type: 'project',
     title: 'Household Segmentation',
     description: "Identification of U.S. households that struggle to obtain credit, then segmentation into groups for targeted outreach: exploratory analysis, K-Means clustering, PCA for dimensionality reduction, and interactive visualization (Plotly, Pandas, Scikit-learn, NumPy).",
-    image: '',
+    image: 'assets/images/projects/segmentation.svg',
     links: [
       { type: 'github', url: 'https://github.com/MedardTesla/-Segmentation-des-menages-en-groupes' }
     ]
