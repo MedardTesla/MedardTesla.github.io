@@ -8,6 +8,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ```bash
 npm install       # Install live-server
 npm run dev       # Serve at localhost:3000
+npm run cv        # Rebuild the FR/EN résumé PDFs in assets/ (needs Chrome)
 ```
 
 ### React Sub-project
@@ -37,6 +38,9 @@ All portfolio content (projects, experience, skills, appearances) lives in `data
 
 ### React Sub-project (`/react-portfolio/`)
 A separate Vite + React 19 app. Currently minimal — appears to be an alternative implementation in progress. It has its own `package.json` and is independent from the main portfolio.
+
+### Résumé (`/cv/`)
+`cv/build.mjs` holds the résumé content in French and English and prints one-page PDFs to `assets/`. The site links to the PDF of the current language (`ResumeFiles` in `data.js`). Keep it in sync with `data.js`, and never edit the PDFs directly.
 
 ## Deployment
 
