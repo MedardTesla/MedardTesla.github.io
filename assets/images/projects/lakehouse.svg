@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="JetBrains Mono, Menlo, Consolas, monospace">
 <rect width="800" height="450" fill="#0b0d12"/>
 <text x="50" y="54" font-size="19" font-weight="700" fill="#e6edf3"><tspan fill="#a78bfa">SELECT</tspan> * <tspan fill="#a78bfa">FROM</tspan> gold.daily_revenue<tspan fill="#23bb7d">;</tspan></text>
-<text x="50" y="80" font-size="14" fill="#7d8590">-- medallion architecture on Olist e-commerce data</text>
+<text x="50" y="80" font-size="14" fill="#7d8590">-- work in progress: medallion architecture on Olist e-commerce data</text>
 <text x="50" y="118" font-size="14" fill="#7d8590">data layers</text>
 <rect x="50" y="130" width="211" height="76" rx="8" fill="#161a21" stroke="#ff6b3d" stroke-width="2"/>
 <text x="155" y="164" font-size="17" font-weight="700" fill="#e6edf3" text-anchor="middle">Bronze</text>

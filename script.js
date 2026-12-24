@@ -2,7 +2,6 @@
 
 // ===== LANGUAGE (EN / FR) =====
 const SUPPORTED_LANGS = ['en', 'fr'];
-const RESUME_LINK_IDS = ['resume-download', 'sidebar-resume-download'];
 let currentLang = detectInitialLanguage();
 
 // Order: ?lang= in the URL, then the visitor's saved choice, then the browser language.
@@ -49,12 +48,13 @@ function applyStaticTranslations() {
     document.querySelectorAll('[data-i18n-alt]').forEach(el => {
         el.setAttribute('alt', ui(el.dataset.i18nAlt));
     });
-    RESUME_LINK_IDS.forEach(id => {
-        const link = document.getElementById(id);
-        if (!link) return;
-        link.href = `assets/${ResumeFiles[currentLang]}`;
-        link.download = ResumeFiles[currentLang];
-    });
+    // The hero button follows the site language; the sidebar always lists both résumés.
+    const resumeLink = document.getElementById('resume-download');
+    if (resumeLink) {
+        resumeLink.href = `assets/${ResumeFiles[currentLang]}`;
+        resumeLink.download = ResumeFiles[currentLang];
+        resumeLink.dataset.tooltip = currentLang === 'fr' ? 'cv (fr)' : 'resume (en)';
+    }
     updateThemeToggleLabels();
     document.querySelectorAll('.lang-switch').forEach(btn => {
         btn.setAttribute('aria-label', ui('switchLang'));
@@ -448,14 +448,9 @@ function initializeKeyboardNavigation() {
 
 // ===== RESUME DOWNLOAD =====
 function initializeResumeDownload() {
-    RESUME_LINK_IDS.forEach(function(id) {
-        const btn = document.getElementById(id);
-        if (btn) {
-            // The elements are real <a download> links; we only add feedback.
-            btn.addEventListener('click', function() {
-                showNotification(ui('resumeStarted'), 'success');
-            });
-        }
+    // The elements are real <a download> links; we only add feedback.
+    document.querySelectorAll('[data-resume]').forEach(link => {
+        link.addEventListener('click', () => showNotification(ui('resumeStarted'), 'success'));
     });
 }
 

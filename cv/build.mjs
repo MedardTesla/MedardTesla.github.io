@@ -28,11 +28,11 @@ const CV = {
       ]
     }],
     projects: [
-      { name: 'Data lakehouse distribué', url: `${GH}/DistributedDataLakehouse`, date: '2026', tech: 'MinIO, Iceberg, Nessie, Trino, dbt, Airflow, Docker', text: "Plateforme open source en architecture médaillon pour des données e-commerce réelles (Olist, env. 100 000 commandes)." },
-      { name: 'Analyse vidéo de football', url: `${GH}/football_video_analysis`, date: '2025 – 2026', tech: 'PyTorch, YOLO, SigLIP, OpenCV, FastAPI, Docker', text: "Prototype qui transforme la vidéo d'un match en rapport : suivi des joueurs, identification des équipes, possession, contrôle du terrain." },
       { name: 'RAG local, sans framework', url: `${GH}/simple-rag-from-scratch`, date: '2026', tech: 'Python, NumPy, Ollama', text: "Questions-réponses sur documents en une cinquantaine de lignes : embeddings, similarité cosinus et LLM exécuté en local." },
       { name: 'Data warehouse CRM & ERP', url: `${GH}/postgresql-data-warehouse-projet`, date: '2025', tech: 'PostgreSQL, PL/pgSQL', text: "Intégration de deux systèmes sources dans un schéma en étoile (Bronze, Silver, Gold), avec contrôles qualité en SQL." },
-      { name: "Prédiction de l'attrition client", url: `${GH}/Customers-Churn-Prediction`, date: '2023', tech: 'Scikit-learn, Pandas', text: "Comparaison de trois modèles sur des données télécoms ; la régression logistique détecte 71 % des départs (F1 : 0,62)." }
+      { name: "Prédiction de l'attrition client", url: `${GH}/Customers-Churn-Prediction`, date: '2023', tech: 'Scikit-learn, Pandas', text: "Comparaison de trois modèles sur des données télécoms ; la régression logistique détecte 71 % des départs (F1 : 0,62)." },
+      { name: 'Data lakehouse distribué', url: `${GH}/DistributedDataLakehouse`, date: '2026 – en cours', tech: 'MinIO, Iceberg, Nessie, Trino, dbt, Airflow, Docker', text: "Projet en cours : plateforme open source en architecture médaillon pour des données e-commerce (Olist)." },
+      { name: 'Analyse vidéo de football', url: `${GH}/football_video_analysis`, date: '2025 – en cours', tech: 'PyTorch, YOLO, SigLIP, OpenCV, FastAPI, Docker', text: "Projet en cours : prototype visant à produire un rapport de match (suivi des joueurs, équipes, possession) à partir d'une vidéo." }
     ],
     edu: [
       { role: 'Master Mathématiques Fondamentales et Applications', org: 'Université de Poitiers', url: 'https://www.univ-poitiers.fr/', place: 'France', dates: '2026 – en cours', text: 'Intégration et probabilités, statistiques, modélisation mathématique, algèbre linéaire avancée, Python.' },
@@ -66,11 +66,11 @@ const CV = {
       ]
     }],
     projects: [
-      { name: 'Distributed data lakehouse', url: `${GH}/DistributedDataLakehouse`, date: '2026', tech: 'MinIO, Iceberg, Nessie, Trino, dbt, Airflow, Docker', text: 'Open-source platform with a medallion architecture for real e-commerce data (Olist, about 100,000 orders).' },
-      { name: 'Football video analysis', url: `${GH}/football_video_analysis`, date: '2025 – 2026', tech: 'PyTorch, YOLO, SigLIP, OpenCV, FastAPI, Docker', text: 'Prototype that turns match footage into a report: player tracking, team identification, possession and pitch control.' },
       { name: 'Local RAG, no framework', url: `${GH}/simple-rag-from-scratch`, date: '2026', tech: 'Python, NumPy, Ollama', text: 'Document question answering in about 50 lines: embeddings, cosine similarity and an LLM running locally.' },
       { name: 'CRM & ERP data warehouse', url: `${GH}/postgresql-data-warehouse-projet`, date: '2025', tech: 'PostgreSQL, PL/pgSQL', text: 'Integrated two source systems into a star schema (Bronze, Silver, Gold), with SQL data quality checks.' },
-      { name: 'Customer churn prediction', url: `${GH}/Customers-Churn-Prediction`, date: '2023', tech: 'Scikit-learn, Pandas', text: 'Compared three models on telecom data; logistic regression catches 71% of churners (F1: 0.62).' }
+      { name: 'Customer churn prediction', url: `${GH}/Customers-Churn-Prediction`, date: '2023', tech: 'Scikit-learn, Pandas', text: 'Compared three models on telecom data; logistic regression catches 71% of churners (F1: 0.62).' },
+      { name: 'Distributed data lakehouse', url: `${GH}/DistributedDataLakehouse`, date: '2026 – present', tech: 'MinIO, Iceberg, Nessie, Trino, dbt, Airflow, Docker', text: 'Work in progress: open-source platform with a medallion architecture for e-commerce data (Olist).' },
+      { name: 'Football video analysis', url: `${GH}/football_video_analysis`, date: '2025 – present', tech: 'PyTorch, YOLO, SigLIP, OpenCV, FastAPI, Docker', text: 'Work in progress: prototype aiming to turn match footage into a report (player tracking, teams, possession).' }
     ],
     edu: [
       { role: "Master's in Fundamental and Applied Mathematics", org: 'Université de Poitiers', url: 'https://www.univ-poitiers.fr/', place: 'France', dates: '2026 – present', text: 'Integration and probability, statistics, mathematical modeling, advanced linear algebra, Python.' },

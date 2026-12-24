@@ -40,7 +40,7 @@ All portfolio content (projects, experience, skills, appearances) lives in `data
 A separate Vite + React 19 app. Currently minimal — appears to be an alternative implementation in progress. It has its own `package.json` and is independent from the main portfolio.
 
 ### Résumé (`/cv/`)
-`cv/build.mjs` holds the résumé content in French and English and prints one-page PDFs to `assets/`. The site links to the PDF of the current language (`ResumeFiles` in `data.js`). Keep it in sync with `data.js`, and never edit the PDFs directly.
+`cv/build.mjs` holds the résumé content in French and English and prints one-page PDFs to `assets/`. The sidebar links to both PDFs; the hero button follows the current language (`ResumeFiles` in `data.js`). Keep it in sync with `data.js`, and never edit the PDFs directly.
 
 ## Deployment
 

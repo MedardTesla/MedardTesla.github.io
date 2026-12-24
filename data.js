@@ -23,7 +23,7 @@ const UIStrings = {
     connected: 'Connected',
     live: 'Live',
     toggleNav: 'Toggle navigation',
-    downloadResume: 'Download resume (PDF)',
+    downloadResume: 'Download resume in English (PDF)',
     portraitAlt: 'Portrait of Yendouboan MINLEKIB',
     resumeStarted: 'Resume download started!',
     switchLang: 'Passer le site en français',
@@ -42,7 +42,7 @@ const UIStrings = {
     connected: 'Connecté',
     live: 'En ligne',
     toggleNav: 'Afficher/masquer la navigation',
-    downloadResume: 'Télécharger le CV (PDF)',
+    downloadResume: 'Télécharger le CV en français (PDF)',
     portraitAlt: 'Portrait de Yendouboan MINLEKIB',
     resumeStarted: 'Téléchargement du CV démarré !',
     switchLang: 'Switch the site to English',
@@ -165,30 +165,6 @@ const PortfolioData = [
   // ── Projects ──────────────────────────────────────────────────────────────
   {
     type: 'project',
-    title: { en: 'Distributed Data Lakehouse', fr: 'Data lakehouse distribué' },
-    description: {
-      en: 'An open-source lakehouse with a medallion architecture (Bronze, Silver, Gold) for real e-commerce data from Olist, about 100,000 orders. MinIO and Apache Iceberg for storage, Nessie for the catalog, Trino for SQL, dbt for transformations and Airflow for orchestration, all running on Docker Compose.',
-      fr: "Un lakehouse open source en architecture médaillon (Bronze, Silver, Gold) pour des données e-commerce réelles d'Olist, environ 100 000 commandes. MinIO et Apache Iceberg pour le stockage, Nessie pour le catalogue, Trino pour le SQL, dbt pour les transformations et Airflow pour l'orchestration, le tout sous Docker Compose."
-    },
-    image: 'assets/images/projects/lakehouse.svg',
-    links: [
-      { type: 'github', url: 'https://github.com/MedardTesla/DistributedDataLakehouse' }
-    ]
-  },
-  {
-    type: 'project',
-    title: { en: 'Football Video Analysis', fr: 'Analyse vidéo de football' },
-    description: {
-      en: 'A prototype that turns match footage from a single camera into a report: player tracking, team identification, possession and pitch control, with an annotated video. Built with PyTorch, YOLO, SigLIP and OpenCV, and delivered through a FastAPI service.',
-      fr: "Un prototype qui transforme la vidéo d'un match filmé avec une seule caméra en rapport : suivi des joueurs, identification des équipes, possession et contrôle du terrain, avec une vidéo annotée. Réalisé avec PyTorch, YOLO, SigLIP et OpenCV, et servi par une API FastAPI."
-    },
-    image: 'assets/images/projects/football.svg',
-    links: [
-      { type: 'github', url: 'https://github.com/MedardTesla/football_video_analysis' }
-    ]
-  },
-  {
-    type: 'project',
     title: { en: 'Simple RAG from Scratch', fr: 'RAG local, sans framework' },
     description: {
       en: 'A complete Retrieval-Augmented Generation pipeline in about 50 lines of Python. It splits and embeds documents, retrieves passages by cosine similarity with NumPy, and answers with a local LLM through Ollama. No LangChain, vector database or API key.',
@@ -245,6 +221,30 @@ const PortfolioData = [
     image: 'assets/images/projects/segmentation.svg',
     links: [
       { type: 'github', url: 'https://github.com/MedardTesla/Segmentation-des-menages-en-groupes' }
+    ]
+  },
+  {
+    type: 'project',
+    title: { en: 'Distributed Data Lakehouse (in progress)', fr: 'Data lakehouse distribué (en cours)' },
+    description: {
+      en: 'A work-in-progress open-source lakehouse with a medallion architecture (Bronze, Silver, Gold) for real e-commerce data from Olist, about 100,000 orders. MinIO and Apache Iceberg for storage, Nessie for the catalog, Trino for SQL, dbt for transformations and Airflow for orchestration, all running on Docker Compose.',
+      fr: "Un lakehouse open source en cours de développement, en architecture médaillon (Bronze, Silver, Gold) pour des données e-commerce réelles d'Olist, environ 100 000 commandes. MinIO et Apache Iceberg pour le stockage, Nessie pour le catalogue, Trino pour le SQL, dbt pour les transformations et Airflow pour l'orchestration, le tout sous Docker Compose."
+    },
+    image: 'assets/images/projects/lakehouse.svg',
+    links: [
+      { type: 'github', url: 'https://github.com/MedardTesla/DistributedDataLakehouse' }
+    ]
+  },
+  {
+    type: 'project',
+    title: { en: 'Football Video Analysis (in progress)', fr: 'Analyse vidéo de football (en cours)' },
+    description: {
+      en: 'A work-in-progress prototype that aims to turn match footage from a single camera into a report: player tracking, team identification, possession and pitch control. Being built with PyTorch, YOLO, SigLIP, OpenCV and FastAPI.',
+      fr: "Un prototype en cours de développement, qui vise à transformer la vidéo d'un match filmé avec une seule caméra en rapport : suivi des joueurs, identification des équipes, possession et contrôle du terrain. Développé avec PyTorch, YOLO, SigLIP, OpenCV et FastAPI."
+    },
+    image: 'assets/images/projects/football.svg',
+    links: [
+      { type: 'github', url: 'https://github.com/MedardTesla/football_video_analysis' }
     ]
   }
 ];
