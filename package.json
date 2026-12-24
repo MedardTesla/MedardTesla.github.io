@@ -4,7 +4,8 @@
   "description": "Yendouboan MINLEKIB's portfolio website - a database-IDE styled portfolio showcasing data analytics, data science and data engineering work.",
   "main": "script.js",
   "scripts": {
-    "dev": "live-server --port=3000 --host=localhost"
+    "dev": "live-server --port=3000 --host=localhost",
+    "cv": "node cv/build.mjs"
   },
   "repository": {
     "type": "git",

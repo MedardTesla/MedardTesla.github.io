@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="JetBrains Mono, Menlo, Consolas, monospace">
+<rect width="800" height="450" fill="#0b0d12"/>
+<text x="50" y="54" font-size="19" font-weight="700" fill="#e6edf3"><tspan fill="#a78bfa">SELECT</tspan> possession, pitch_control <tspan fill="#a78bfa">FROM</tspan> match<tspan fill="#23bb7d">;</tspan></text>
+<text x="50" y="80" font-size="14" fill="#7d8590">-- from a single camera to a match report</text>
+<text x="50" y="118" font-size="14" fill="#7d8590">vision</text>
+<rect x="50" y="130" width="211" height="76" rx="8" fill="#161a21" stroke="#ff6b3d" stroke-width="2"/>
+<text x="155" y="164" font-size="17" font-weight="700" fill="#e6edf3" text-anchor="middle">Detect</text>
+<text x="155" y="187" font-size="13" fill="#7d8590" text-anchor="middle">YOLO</text>
+<path d="M267 168h20m-7 -6l7 6l-7 6" fill="none" stroke="#7d8590" stroke-width="2"/>
+<rect x="295" y="130" width="211" height="76" rx="8" fill="#161a21" stroke="#ff6b3d" stroke-width="2"/>
+<text x="400" y="164" font-size="17" font-weight="700" fill="#e6edf3" text-anchor="middle">Track</text>
+<text x="400" y="187" font-size="13" fill="#7d8590" text-anchor="middle">BoT-SORT</text>
+<path d="M511 168h20m-7 -6l7 6l-7 6" fill="none" stroke="#7d8590" stroke-width="2"/>
+<rect x="539" y="130" width="211" height="76" rx="8" fill="#161a21" stroke="#ff6b3d" stroke-width="2"/>
+<text x="645" y="164" font-size="17" font-weight="700" fill="#e6edf3" text-anchor="middle">Teams</text>
+<text x="645" y="187" font-size="13" fill="#7d8590" text-anchor="middle">SigLIP</text>
+<text x="50" y="256" font-size="14" fill="#7d8590">analytics</text>
+<rect x="50" y="268" width="211" height="76" rx="8" fill="#161a21" stroke="#23bb7d" stroke-width="2"/>
+<text x="155" y="302" font-size="17" font-weight="700" fill="#e6edf3" text-anchor="middle">Project</text>
+<text x="155" y="325" font-size="13" fill="#7d8590" text-anchor="middle">homography</text>
+<path d="M267 306h20m-7 -6l7 6l-7 6" fill="none" stroke="#7d8590" stroke-width="2"/>
+<rect x="295" y="268" width="211" height="76" rx="8" fill="#161a21" stroke="#23bb7d" stroke-width="2"/>
+<text x="400" y="302" font-size="17" font-weight="700" fill="#e6edf3" text-anchor="middle">Measure</text>
+<text x="400" y="325" font-size="13" fill="#7d8590" text-anchor="middle">Voronoi</text>
+<path d="M511 306h20m-7 -6l7 6l-7 6" fill="none" stroke="#7d8590" stroke-width="2"/>
+<rect x="539" y="268" width="211" height="76" rx="8" fill="#161a21" stroke="#23bb7d" stroke-width="2"/>
+<text x="645" y="302" font-size="17" font-weight="700" fill="#e6edf3" text-anchor="middle">Report</text>
+<text x="645" y="325" font-size="13" fill="#7d8590" text-anchor="middle">FastAPI</text>
+<text x="50" y="416" font-size="13" fill="#7d8590">Python · PyTorch · OpenCV · Docker</text></svg>
